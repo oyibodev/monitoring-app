@@ -1,0 +1,9 @@
+**/.git
+**/.env.local
+**/node_modules
+**/vendor
+**/var/cache
+**/var/log
+**/.nuxt
+**/.output
+**/dist
