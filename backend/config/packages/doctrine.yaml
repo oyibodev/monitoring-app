@@ -15,15 +15,12 @@ doctrine:
             Doctrine\DBAL\Platforms\PostgreSQLPlatform: identity
         # DDD: map each Infrastructure persistence folder explicitly (no src/Entity).
         auto_mapping: false
-        mappings: {}
-        # When you add Doctrine entities, uncomment and duplicate per bounded context:
-        #
-        # mappings:
-        #     Monitoring:
-        #         type: attribute
-        #         is_bundle: false
-        #         dir: '%kernel.project_dir%/src/Monitoring/Infrastructure/Persistence/Entity'
-        #         prefix: 'App\Monitoring\Infrastructure\Persistence\Entity'
+        mappings:
+            User:
+                type: attribute
+                is_bundle: false
+                dir: '%kernel.project_dir%/src/User/Entity'
+                prefix: 'App\User\Entity'
         #     Billing:
         #         type: attribute
         #         is_bundle: false
