@@ -28,7 +28,9 @@ export default defineNuxtConfig({
   },
 
   routeRules: {
-    '/': { prerender: true }
+    '/api/**': {
+      proxy: 'http://backend:8000/api/**'
+    }
   },
 
   compatibilityDate: '2026-06-30',

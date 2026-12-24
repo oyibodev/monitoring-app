@@ -36,6 +36,16 @@ const links = [{
   to: 'https://ui.nuxt.com/templates',
   target: '_blank' as const
 }]
+
+
+type Health = {status: string}
+
+const { data: health, error, pending } = await useFetch<Health>('/api/health');
+
+console.log(health.value, error.value)
+
+
+
 </script>
 
 <template>

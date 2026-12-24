@@ -13,11 +13,22 @@ doctrine:
         naming_strategy: doctrine.orm.naming_strategy.underscore
         identity_generation_preferences:
             Doctrine\DBAL\Platforms\PostgreSQLPlatform: identity
-        auto_mapping: true
-        mappings:
-            App:
-                dir: '%kernel.project_dir%/src/Entity'
-                prefix: 'App\Entity'
+        # DDD: map each Infrastructure persistence folder explicitly (no src/Entity).
+        auto_mapping: false
+        mappings: {}
+        # When you add Doctrine entities, uncomment and duplicate per bounded context:
+        #
+        # mappings:
+        #     Monitoring:
+        #         type: attribute
+        #         is_bundle: false
+        #         dir: '%kernel.project_dir%/src/Monitoring/Infrastructure/Persistence/Entity'
+        #         prefix: 'App\Monitoring\Infrastructure\Persistence\Entity'
+        #     Billing:
+        #         type: attribute
+        #         is_bundle: false
+        #         dir: '%kernel.project_dir%/src/Billing/Infrastructure/Persistence/Entity'
+        #         prefix: 'App\Billing\Infrastructure\Persistence\Entity'
 
 when@test:
     doctrine:
