@@ -6,18 +6,14 @@ const colors = [
   { name: 'blue', light: '#2B7FFF', dark: '#50A2FF' },
   { name: 'violet', light: '#8E51FF', dark: '#A684FF' },
   { name: 'orange', light: '#FF6900', dark: '#FF8904' },
-  { name: 'rose', light: '#FF2056', dark: '#FF637E' }
+  { name: 'rose', light: '#FF2056', dark: '#FF637E' },
 ]
 
 const appConfig = useAppConfig()
 </script>
 
 <template>
-  <div
-    role="group"
-    aria-label="Primary color"
-    class="flex items-center"
-  >
+  <div role="group" aria-label="Primary color" class="flex items-center">
     <button
       v-for="color in colors"
       :key="color.name"
@@ -31,7 +27,10 @@ const appConfig = useAppConfig()
       <span
         aria-hidden="true"
         class="rounded-full size-[18px] lg:size-3.5 bg-(--swatch) dark:bg-(--swatch-dark) outline-offset-2"
-        :class="appConfig.ui.colors.primary === color.name && 'outline-2 outline-(--swatch) dark:outline-(--swatch-dark)'"
+        :class="
+          appConfig.ui.colors.primary === color.name &&
+          'outline-2 outline-(--swatch) dark:outline-(--swatch-dark)'
+        "
       />
     </button>
   </div>

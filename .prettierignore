@@ -1,0 +1,15 @@
+node_modules
+frontend/node_modules
+frontend/.nuxt
+frontend/.output
+frontend/dist
+backend/vendor
+backend/var
+pnpm-lock.yaml
+frontend/pnpm-lock.yaml
+backend/composer.lock
+backend/symfony.lock
+backend/config/reference.php
+*.min.js
+.env
+.env.*

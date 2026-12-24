@@ -1,18 +1,9 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  runtimeConfig: {
-    public: {
-      apiBase: 'http://localhost:8000'
-    }
-  },
-
-  modules: [
-    '@nuxt/eslint',
-    '@nuxt/ui'
-  ],
+  modules: ['@nuxt/eslint', '@nuxt/ui', 'nuxt-auth-utils'],
 
   devtools: {
-    enabled: true
+    enabled: true,
   },
 
   css: ['~/assets/css/main.css'],
@@ -22,15 +13,21 @@ export default defineNuxtConfig({
       rules: {
         'no-unknown-classes': 'error',
         'no-conflicting-classes': 'error',
-        'no-palette-colors': 'error'
-      }
-    }
+        'no-palette-colors': 'error',
+      },
+    },
+  },
+
+  runtimeConfig: {
+    public: {
+      apiBase: 'http://localhost:8000',
+    },
   },
 
   routeRules: {
     '/api/**': {
-      proxy: 'http://backend:8000/api/**'
-    }
+      proxy: 'http://backend:8000/api/**',
+    },
   },
 
   compatibilityDate: '2026-06-30',
@@ -39,8 +36,8 @@ export default defineNuxtConfig({
     config: {
       stylistic: {
         commaDangle: 'never',
-        braceStyle: '1tbs'
-      }
-    }
-  }
+        braceStyle: '1tbs',
+      },
+    },
+  },
 })
