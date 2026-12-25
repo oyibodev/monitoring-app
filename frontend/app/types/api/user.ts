@@ -5,10 +5,5 @@ export type RegisterRequest = {
 
 export type LoginRequest = {
   email: string
-  plainassword: string
-}
-
-export type UserResponse = {
-  id: number
-  email: string
+  plainaPssword: string
 }
