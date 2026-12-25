@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { FormError, FormSubmitEvent } from '@nuxt/ui'
+import type { LoginRequest } from '~/types/api/user'
 
 definePageMeta({
   layout: 'auth',
@@ -7,8 +8,8 @@ definePageMeta({
 })
 
 const state = reactive({
-  email: undefined,
-  password: undefined,
+  email: '',
+  password: '',
 })
 
 type Schema = typeof state
@@ -21,14 +22,24 @@ function validate(state: Partial<Schema>): FormError[] {
 }
 
 const toast = useToast()
-const config = useRuntimeConfig()
+
 async function onSubmit(event: FormSubmitEvent<Schema>) {
-  toast.add({
-    title: 'Success',
-    description: 'The form has been submitted.',
-    color: 'success',
-  })
-  console.log(event.data)
+  const { fetch: refreshSession } = useUserSession()
+
+  const payload: LoginRequest = {
+    email: event.data.email,
+    password: event.data.password,
+  }
+
+  try {
+    await $fetch('api/login', {
+      method: 'POST',
+      body: payload,
+    })
+
+    await refreshSession()
+    await navigateTo('/')
+  } catch (e) {}
 }
 </script>
 

@@ -19,14 +19,16 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
+    backendUrl: 'http://localhost:8000',
     public: {
+      backendUrl: 'http://localhost:8000',
       apiBase: 'http://localhost:8000/api',
     },
   },
 
   routeRules: {
-    '/api/**': {
-      proxy: 'http://backend:8000/api/**',
+    '/api/users': {
+      proxy: 'http://backend:8000/api/users',
     },
   },
 

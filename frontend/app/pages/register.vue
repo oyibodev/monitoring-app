@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { FormError, FormSubmitEvent } from '@nuxt/ui'
-import type { RegisterRequest, UserResponse } from '~/types/api/user'
+import type { RegisterRequest } from '~/types/api/user'
 
 definePageMeta({
   layout: 'auth',
@@ -34,7 +34,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
     }
 
     const config = useRuntimeConfig()
-    const res = await $fetch<UserResponse>(`${config.public.apiBase}/users`, {
+    const res = await $fetch(`${config.public.apiBase}/users`, {
       method: 'POST',
       body: payload,
       headers: {
@@ -42,8 +42,6 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
         'Content-Type': 'application/ld+json',
       },
     })
-
-    console.log(res)
 
     await navigateTo('/')
   } catch (e) {

@@ -31,6 +31,7 @@ services:
       - '${FRONTEND_PORT:-3000}:3000'
     environment:
       HOST: 0.0.0.0
+      NUXT_APP_SECRET: ${NUXT_APP_SECRET:-change_me_use_a_long_random_string}
       NUXT_PUBLIC_API_BASE: ${NUXT_PUBLIC_API_BASE:-http://localhost:8000}
       NUXT_API_PROXY_TARGET: http://backend:8000
     volumes:
