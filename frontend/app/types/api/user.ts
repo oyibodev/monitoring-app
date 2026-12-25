@@ -1,11 +1,11 @@
 export type RegisterRequest = {
   email: string
-  password: string
+  plainPassword: string
 }
 
 export type LoginRequest = {
   email: string
-  password: string
+  plainassword: string
 }
 
 export type UserResponse = {

@@ -30,12 +30,17 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
   try {
     const payload: RegisterRequest = {
       email: event.data.email,
-      password: event.data.password,
+      plainPassword: event.data.password,
     }
 
-    const res = await $fetch<UserResponse>('/api/auth/register', {
+    const config = useRuntimeConfig()
+    const res = await $fetch<UserResponse>(`${config.public.apiBase}/users`, {
       method: 'POST',
       body: payload,
+      headers: {
+        Accept: 'application/ld+json',
+        'Content-Type': 'application/ld+json',
+      },
     })
 
     console.log(res)

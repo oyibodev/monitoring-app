@@ -21,6 +21,7 @@ function validate(state: Partial<Schema>): FormError[] {
 }
 
 const toast = useToast()
+const config = useRuntimeConfig()
 async function onSubmit(event: FormSubmitEvent<Schema>) {
   toast.add({
     title: 'Success',

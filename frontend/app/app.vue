@@ -20,29 +20,29 @@ useSeoMeta({
   twitterCard: 'summary_large_image',
 })
 
-const links = [
-  {
-    label: 'Docs',
-    to: 'https://ui.nuxt.com/docs/getting-started',
-    target: '_blank' as const,
-  },
-  {
-    label: 'Components',
-    to: 'https://ui.nuxt.com/docs/components',
-    target: '_blank' as const,
-  },
-  {
-    label: 'Templates',
-    to: 'https://ui.nuxt.com/templates',
-    target: '_blank' as const,
-  },
-]
+// const links = [
+//   {
+//     label: 'Docs',
+//     to: 'https://ui.nuxt.com/docs/getting-started',
+//     target: '_blank' as const,
+//   },
+//   {
+//     label: 'Components',
+//     to: 'https://ui.nuxt.com/docs/components',
+//     target: '_blank' as const,
+//   },
+//   {
+//     label: 'Templates',
+//     to: 'https://ui.nuxt.com/templates',
+//     target: '_blank' as const,
+//   },
+// ]
 
-type Health = { status: string }
+// type Health = { status: string }
 
-const { data: health, error, pending } = await useFetch<Health>('/api/health')
+// const { data: health, error, pending } = await useFetch<Health>('/api/health')
 
-console.log(health.value, error.value)
+// console.log(health.value, error.value)
 </script>
 
 <template>
