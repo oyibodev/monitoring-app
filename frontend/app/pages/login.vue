@@ -21,7 +21,7 @@ function validate(state: Partial<Schema>): FormError[] {
   return errors
 }
 
-const toast = useToast()
+// const toast = useToast()
 
 async function onSubmit(event: FormSubmitEvent<Schema>) {
   const { fetch: refreshSession } = useUserSession()
@@ -39,7 +39,9 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
 
     await refreshSession()
     await navigateTo('/')
-  } catch (e) {}
+  } catch (e) {
+    console.error('Login failed', e)
+  }
 }
 </script>
 

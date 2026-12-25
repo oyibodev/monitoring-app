@@ -33,8 +33,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
       plainPassword: event.data.password,
     }
 
-    const config = useRuntimeConfig()
-    const res = await $fetch(`${config.public.apiBase}/users`, {
+    await $fetch('/api/users', {
       method: 'POST',
       body: payload,
       headers: {
@@ -45,9 +44,8 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
 
     await navigateTo('/')
   } catch (e) {
-    console.log(e)
+    console.error('Registration failed', e)
   }
-  console.log(event.data)
 }
 </script>
 
