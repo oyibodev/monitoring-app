@@ -1,20 +1,19 @@
 <script setup lang="ts">
-const { clear: clearSession } = useUserSession()
-
 definePageMeta({
-  middleware: ['authenticated'],
+  middleware: ['authenticated']
 })
-
-async function logout() {
-  await clearSession()
-  await navigateTo('/login')
-}
 </script>
 
 <template>
-  <div class="flex flex-col flex-1 min-w-0">
-    <div>
-      <UButton label="Logout" @click="logout" />
+  <div class="flex min-h-0 flex-1 flex-col min-w-0">
+    <AppNavbar title="Home" class="shrink-0" />
+
+    <div class="min-h-0 flex-1 overflow-y-auto overscroll-none p-4 sm:p-6">
+      <UEmpty
+        icon="i-lucide-layout-dashboard"
+        title="Dashboard"
+        description="Add monitors, alerts, and reports here."
+      />
     </div>
   </div>
 </template>

@@ -2,7 +2,7 @@
 const config = {
   semi: false,
   singleQuote: true,
-  trailingComma: 'all',
+  trailingComma: 'none',
   plugins: ['@prettier/plugin-php'],
   overrides: [
     {
@@ -16,6 +16,7 @@ const config = {
       options: {
         tabWidth: 4,
         phpVersion: '8.4',
+        trailingComma: 'all',
       },
     },
     {

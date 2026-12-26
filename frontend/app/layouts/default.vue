@@ -1,7 +1,11 @@
 <template>
-  <div class="min-h-screen flex flex-col">
-    <main class="flex-1">
+  <div class="flex h-svh overflow-hidden">
+    <AppSidebar />
+
+    <div class="flex min-h-0 min-w-0 flex-1 flex-col">
       <slot />
-    </main>
+    </div>
+
+    <AppSearch />
   </div>
 </template>

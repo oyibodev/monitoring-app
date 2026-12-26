@@ -4,12 +4,12 @@ import type { LoginRequest } from '~/types/api/user'
 
 definePageMeta({
   layout: 'auth',
-  middleware: 'guest',
+  middleware: 'guest'
 })
 
 const state = reactive({
   email: '',
-  password: '',
+  password: ''
 })
 
 type Schema = typeof state
@@ -21,20 +21,18 @@ function validate(state: Partial<Schema>): FormError[] {
   return errors
 }
 
-// const toast = useToast()
-
 async function onSubmit(event: FormSubmitEvent<Schema>) {
   const { fetch: refreshSession } = useUserSession()
 
   const payload: LoginRequest = {
     email: event.data.email,
-    password: event.data.password,
+    password: event.data.password
   }
 
   try {
-    await $fetch('api/login', {
+    await $fetch('/api/login', {
       method: 'POST',
-      body: payload,
+      body: payload
     })
 
     await refreshSession()
@@ -46,20 +44,39 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
 </script>
 
 <template>
-  <UForm
-    :validate="validate"
-    :state="state"
-    class="space-y-4"
-    @submit="onSubmit"
-  >
-    <UFormField label="Email" name="email">
-      <UInput v-model="state.email" />
-    </UFormField>
+  <UCard>
+    <template #header>
+      <h1 class="text-lg font-semibold">
+        Sign in
+      </h1>
+    </template>
 
-    <UFormField label="Password" name="password">
-      <UInput v-model="state.password" type="password" />
-    </UFormField>
+    <UForm
+      :validate="validate"
+      :state="state"
+      class="space-y-4"
+      @submit="onSubmit"
+    >
+      <UFormField label="Email" name="email">
+        <UInput v-model="state.email" type="email" />
+      </UFormField>
 
-    <UButton type="submit"> Submit </UButton>
-  </UForm>
+      <UFormField label="Password" name="password">
+        <UInput v-model="state.password" type="password" />
+      </UFormField>
+
+      <UButton type="submit" block>
+        Sign in
+      </UButton>
+    </UForm>
+
+    <template #footer>
+      <p class="text-center text-sm text-muted">
+        No account?
+        <NuxtLink to="/register" class="text-primary font-medium">
+          Register
+        </NuxtLink>
+      </p>
+    </template>
+  </UCard>
 </template>

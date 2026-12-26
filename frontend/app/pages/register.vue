@@ -4,13 +4,13 @@ import type { RegisterRequest } from '~/types/api/user'
 
 definePageMeta({
   layout: 'auth',
-  middleware: 'guest',
+  middleware: 'guest'
 })
 
 const state = reactive({
   email: '',
   password: '',
-  confirmPassword: '',
+  confirmPassword: ''
 })
 
 type Schema = typeof state
@@ -30,19 +30,19 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
   try {
     const payload: RegisterRequest = {
       email: event.data.email,
-      plainPassword: event.data.password,
+      plainPassword: event.data.password
     }
 
     await $fetch('/api/users', {
       method: 'POST',
       body: payload,
       headers: {
-        Accept: 'application/ld+json',
-        'Content-Type': 'application/ld+json',
-      },
+        'Accept': 'application/ld+json',
+        'Content-Type': 'application/ld+json'
+      }
     })
 
-    await navigateTo('/')
+    await navigateTo('/login')
   } catch (e) {
     console.error('Registration failed', e)
   }
@@ -50,24 +50,43 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
 </script>
 
 <template>
-  <UForm
-    :validate="validate"
-    :state="state"
-    class="space-y-4"
-    @submit="onSubmit"
-  >
-    <UFormField label="Email" name="email">
-      <UInput v-model="state.email" />
-    </UFormField>
+  <UCard>
+    <template #header>
+      <h1 class="text-lg font-semibold">
+        Create account
+      </h1>
+    </template>
 
-    <UFormField label="Password" name="password">
-      <UInput v-model="state.password" type="password" />
-    </UFormField>
+    <UForm
+      :validate="validate"
+      :state="state"
+      class="space-y-4"
+      @submit="onSubmit"
+    >
+      <UFormField label="Email" name="email">
+        <UInput v-model="state.email" type="email" />
+      </UFormField>
 
-    <UFormField label="Confirm Password" name="confirmPassword">
-      <UInput v-model="state.confirmPassword" type="password" />
-    </UFormField>
+      <UFormField label="Password" name="password">
+        <UInput v-model="state.password" type="password" />
+      </UFormField>
 
-    <UButton type="submit"> Submit </UButton>
-  </UForm>
+      <UFormField label="Confirm Password" name="confirmPassword">
+        <UInput v-model="state.confirmPassword" type="password" />
+      </UFormField>
+
+      <UButton type="submit" block>
+        Register
+      </UButton>
+    </UForm>
+
+    <template #footer>
+      <p class="text-center text-sm text-muted">
+        Already have an account?
+        <NuxtLink to="/login" class="text-primary font-medium">
+          Sign in
+        </NuxtLink>
+      </p>
+    </template>
+  </UCard>
 </template>

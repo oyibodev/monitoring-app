@@ -1,6 +1,4 @@
-import type { H3Event } from 'h3'
-
-export default defineEventHandler(async (event: H3Event) => {
+export default defineEventHandler(async (event) => {
   const { email, password } = await readBody<{
     email: string
     password: string
@@ -9,7 +7,7 @@ export default defineEventHandler(async (event: H3Event) => {
   if (!email || !password) {
     throw createError({
       statusCode: 400,
-      message: 'Email and password are required',
+      message: 'Email and password are required'
     })
   }
 
@@ -21,9 +19,9 @@ export default defineEventHandler(async (event: H3Event) => {
       method: 'POST',
       body: { email, password },
       headers: {
-        Accept: 'application/json',
-        'Content-Type': 'application/json',
-      },
+        'Accept': 'application/json',
+        'Content-Type': 'application/json'
+      }
     })
     token = res.token
   } catch {
@@ -33,7 +31,7 @@ export default defineEventHandler(async (event: H3Event) => {
   await setUserSession(event, {
     user: { email },
     secure: { token },
-    loggedInAt: Date.now(),
+    loggedInAt: Date.now()
   })
 
   return { user: { email } }
